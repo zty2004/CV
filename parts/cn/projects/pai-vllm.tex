@@ -1,3 +1,6 @@
-\begin{jobshort}{PAI-vLLM}{}
-对 \textbf{Qwen3-Next} GDN 的 decode / MTP-verify 递推算子做代数重写，使输出直接由更新前的状态计算（两次串行扫描合并为一次 fused 扫描，rank-1 更新化为单条 FMA）；实现 bf16 混合精度流水线（状态寄存器减半、SM occupancy 翻倍）并将状态写回削减为每序列一次，MTP-verify 内核提速 \textbf{10.9\%}。构建对照 fp64 参考实现的正确性测试与 CUPTI 内核计时。
-\end{jobshort}
+\begin{joblong}{PAI-vLLM}{}
+\item 针对带宽受限的 Gated DeltaNet（GDN）MTP 投机解码验证算子，实现延迟状态写回。逐 token 记录 $k$、$\delta v$ 和 $\alpha$，仅在建立检查点或退出延迟模式时重放日志并重建完整状态。
+\item 在 GB300 上，相对 Native ReplaySSM 和 FlashInfer ReplaySSM 的 kernel 加速比几何均值分别为 \textbf{1.71\texttimes} 和 \textbf{2.33\texttimes}。
+\item 在 Qwen3.8-flash-next / GSM8K（TP4）端到端测试中，RTX PRO 5000 吞吐提升 \textbf{1.69\%}，P99 每输出 token 耗时降低 \textbf{2.82\%}，准确率持平。GB300 吞吐提升 0.44\%，平均首 token 延迟增加 1.86\%。
+\item 在 8 张 RTX PRO 5000 上采用 Prefill / Decode 分离部署（各 TP4），Decode 节点峰值显存降低 \textbf{11.57 GiB（6.54\%）}，KV 缓存池缩小 \textbf{45\%}（640 个块降至 352 个）。
+\end{joblong}

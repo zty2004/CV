@@ -1,3 +1,6 @@
-\begin{jobshort}{PAI-vLLM}{}
-Algebraically rewrote the \textbf{Gated DeltaNet (GDN)} decode / MTP-verify recurrence of Qwen3-Next in Triton so that outputs are computed from the pre-update state (one fused scan instead of two serial state scans, rank-1 update as a single FMA); ran an end-to-end bf16 mixed-precision pipeline (state registers halved, 2x SM occupancy) and cut state writebacks to once per sequence --- MTP-verify kernels \textbf{10.9\% faster}. Built correctness tests against fp64 reference implementations and CUPTI kernel benchmarks.
-\end{jobshort}
+\begin{joblong}{PAI-vLLM}{}
+\item Deferred state writeback for bandwidth-bound Gated DeltaNet (GDN) verification in MTP speculative decoding. Logged $k$, $\delta v$, and $\alpha$ per token and replayed the journal to reconstruct the full state at checkpoints or on exit from deferred mode.
+\item On GB300, achieved geometric-mean kernel speedups of \textbf{1.71\texttimes} over Native ReplaySSM and \textbf{2.33\texttimes} over FlashInfer ReplaySSM.
+\item On Qwen3.8-flash-next / GSM8K (TP4), raised throughput by \textbf{1.69\%} and cut p99 time per output token by \textbf{2.82\%} on RTX PRO 5000 with unchanged accuracy. On GB300, throughput rose 0.44\% and mean time to first token rose 1.86\%.
+\item Reduced peak decode-node GPU memory by \textbf{11.57 GiB (6.54\%)} and KV cache pool size by \textbf{45\%} (640 to 352 blocks) on eight RTX PRO 5000 GPUs with separate TP4 prefill and decode stages.
+\end{joblong}
