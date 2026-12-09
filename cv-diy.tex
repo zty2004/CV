@@ -1,0 +1,36 @@
+% Run make diy to build this version. Select and reorder parts for the role.
+% For wording specific to one application, replace an individual \cvpart line
+% with a copy of that part's contents and edit it here.
+
+\documentclass[a4paper,12pt]{article}
+\newcommand{\cvlang}{en}
+\input{parts/common/layout.tex}
+
+\begin{document}
+\pagestyle{empty}
+
+\cvpart{header}
+\cvpart{education}
+% \cvpart{education-grades}
+% \cvpart{courses}
+% \cvpart{honors}
+
+\cvsection{\faUsers}{Work Experience}
+\cvpart{experience/alibaba}
+\cvpart{experience/moore-threads}
+% \cvpart{experience/ta-intro-algorithms}
+% \cvpart{experience/ta-data-structures}
+% \cvpart{experience/ta-engineering}
+
+\cvsection{\faFolderOpen}{Selected Projects}
+\cvpart{projects/pai-vllm}
+\cvpart{projects/mublas}
+\cvpart{projects/lemondb}
+% \cvpart{projects/mum-shell}
+% \cvpart{projects/msd}
+% \cvpart{projects/matrix-deception}
+% \cvpart{projects/uno}
+
+\cvpart{skills}
+
+\end{document}

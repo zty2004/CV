@@ -1,0 +1,3 @@
+\begin{jobshort}{PAI-vLLM}{}
+Algebraically rewrote the \textbf{Gated DeltaNet (GDN)} decode / MTP-verify recurrence of Qwen3-Next in Triton so that outputs are computed from the pre-update state (one fused scan instead of two serial state scans, rank-1 update as a single FMA); ran an end-to-end bf16 mixed-precision pipeline (state registers halved, 2x SM occupancy) and cut state writebacks to once per sequence --- MTP-verify kernels \textbf{10.9\% faster}. Built correctness tests against fp64 reference implementations and CUPTI kernel benchmarks.
+\end{jobshort}

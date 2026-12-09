@@ -1,0 +1,3 @@
+\begin{jobshort}{PAI-vLLM}{}
+对 \textbf{Qwen3-Next} GDN 的 decode / MTP-verify 递推算子做代数重写，使输出直接由更新前的状态计算（两次串行扫描合并为一次 fused 扫描，rank-1 更新化为单条 FMA）；实现 bf16 混合精度流水线（状态寄存器减半、SM occupancy 翻倍）并将状态写回削减为每序列一次，MTP-verify 内核提速 \textbf{10.9\%}。构建对照 fp64 参考实现的正确性测试与 CUPTI 内核计时。
+\end{jobshort}

@@ -1,0 +1,100 @@
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+%	The MIT License (MIT)
+%
+%	Copyright (c) 2021 Jitin Nair
+%
+%	Permission is hereby granted, free of charge, to any person obtaining a copy
+%	of this software and associated documentation files (the "Software"), to deal
+%	in the Software without restriction, including without limitation the rights
+%	to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+%	copies of the Software, and to permit persons to whom the Software is
+%	furnished to do so, subject to the following conditions:
+%
+%	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+%	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+%	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+%	AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+%	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+%	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+%	SOFTWARE.
+%
+%-----------------------------------------------------------------------------------------------------------------------------------------------%
+
+%----------------------------------------------------------------------------------------
+% Bill Ryan Resume layout, adapted for the shared CV modules.
+% https://github.com/billryan/resume (MIT License)
+%----------------------------------------------------------------------------------------
+
+\usepackage{fontspec}
+\usepackage[a4paper,left=0.8in,right=0.8in,top=0.70in,bottom=0.55in,nohead]{geometry}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+\usepackage{accsupp}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks]{hyperref}
+\usepackage{bookmark}
+
+\definecolor{cvlinkcolor}{HTML}{164574}
+\hypersetup{urlcolor=cvlinkcolor,linkcolor=cvlinkcolor}
+
+\setmainfont{texgyretermes}[
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic
+]
+\setlength{\parindent}{0pt}
+\providecommand{\cvsectionfont}{\scshape}
+\titleformat{\section}{\Large\cvsectionfont\raggedright}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{*1.8}{*1.8}
+
+\newcommand{\cvicon}[1]{\BeginAccSupp{method=escape,ActualText={}}#1\EndAccSupp{}}
+\newcommand{\cvsection}[2]{\section[#2]{\cvicon{#1}\enspace #2}}
+
+\newcommand{\cvheader}[1]{%
+    \begingroup
+    \centering
+    {\Huge #1\par}
+    \vspace{1.25ex}
+    \sffamily
+    \begin{tabular}{@{}c@{\hspace{0.4em}}l@{\hspace{2em}}c@{\hspace{0.4em}}l@{}}
+    \cvicon{\faEnvelope} & \href{mailto:\Email}{\Email} &
+    \cvicon{\faPhone} & \href{\PhoneHref}{\PhoneDisplay}
+    \end{tabular}\par
+    \endgroup
+    \vspace{1.5ex}
+}
+
+% An optional subtitle separates the role from the employer or project name.
+\newenvironment{jobshort}[3][]
+    {
+    \par\addvspace{0.8em}\noindent
+    \begin{minipage}[t]{\linewidth}
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r@{}}
+    \large\textbf{#2} & \small #3 \\
+    \end{tabularx}
+    \par\noindent\ignorespaces
+    \if\relax\detokenize{#1}\relax\else
+        \textit{#1}\par\nobreak
+    \fi
+    }
+    {
+    \end{minipage}\par
+    }
+
+\newenvironment{joblong}[3][]
+    {
+    \begin{jobshort}[#1]{#2}{#3}
+    \begin{itemize}[topsep=0.25em,leftmargin=1.5pc,itemsep=1pt,parsep=0pt]
+    }
+    {
+    \end{itemize}
+    \end{jobshort}
+    }
+
+\newcommand{\cvpart}[1]{\par\input{parts/\cvlang/#1.tex}\par}
+
+\input{parts/common/facts.tex}

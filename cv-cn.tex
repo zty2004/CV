@@ -1,41 +1,26 @@
-%-----------------------------------------------------------------------------------------------------------------------------------------------%
-%	cv-cn.tex — 求职版 · 中文（industry / Chinese）
-%	维护指引：
-%	  · 可验证事实（日期 / GPA / 联系方式）  → 改 facts.tex
-%	  · 教育 / 课程 / 奖项 / 技能共享块      → 改 shared/*-cn.tex
-%	  · 工作经历与项目叙述                    → 改 sections/industry-cn.tex
-%	  · 本文件只决定章节顺序与版本特有设置
-%-----------------------------------------------------------------------------------------------------------------------------------------------%
+% 在这里增删或移动 \cvpart 来选择模块，在 parts/cn/ 中编辑正文。
 
 \documentclass[a4paper,12pt]{article}
-
-\usepackage{ctex} 
-
-\input{preamble.tex}
-
-%for code（求职版专用：API 名高亮）
-\usepackage{minted}
+\usepackage[fontset=fandol,linespread=1.12]{ctex}
+\newcommand{\cvlang}{cn}
+\newcommand{\cvsectionfont}{\bfseries}
+\input{parts/common/layout.tex}
 
 \begin{document}
+\pagestyle{empty}
 
-% minted v3 highlighting is unreliable inside tabularx; pre-cache all snippets here
-\setbox0=\hbox{\mintinline{cpp}{getrfBatched}\mintinline{cpp}{getrsBatched}\mintinline{cpp}{getriBatched}\mintinline{cpp}{matinvBatched}}
+\cvpart{header}
+\cvpart{education}
 
-\pagestyle{empty} 
+\cvsection{\faUsers}{工作经历}
+\cvpart{experience/alibaba}
+\cvpart{experience/moore-threads}
 
-\input{shared/header-cn.tex}
+\cvsection{\faFolderOpen}{项目经历}
+\cvpart{projects/pai-vllm}
+\cvpart{projects/mublas}
+\cvpart{projects/lemondb}
 
-\input{shared/education-cn.tex}
-
-\input{shared/courses-cn.tex}
-
-\input{shared/honors-cn.tex}
-
-\input{sections/industry-cn.tex}
-
-\input{shared/skills-cn.tex}
-
-\vfill
-\center{\footnotesize 最后更新：\today}
+\cvpart{skills}
 
 \end{document}
